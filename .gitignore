@@ -30,3 +30,7 @@ hs_err_pid*
 .intellijPlatform
 .qodana
 build
+
+# macOS and audit report
+.DS_Store
+ponytail.md

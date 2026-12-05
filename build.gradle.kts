@@ -2,7 +2,6 @@ import org.jetbrains.changelog.Changelog
 import org.jetbrains.changelog.markdownToHTML
 import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
-import org.jetbrains.intellij.platform.gradle.models.ProductRelease.Channel
 import java.time.LocalDate
 
 fun properties(key: String): Provider<String> = providers.gradleProperty(key)
@@ -176,6 +175,8 @@ tasks {
     }
 
     runIde {
+//        jvmArgs("-Duser.language=uk", "-Duser.country=UA")
+
 //        jvmArgs.add("-Didea.ProcessCanceledException=disabled")
 //        systemProperty 'idea.auto.reload.plugins', false
         systemProperty("eye.debug.run", true)

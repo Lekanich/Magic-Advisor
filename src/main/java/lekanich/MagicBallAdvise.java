@@ -63,7 +63,7 @@ public final class MagicBallAdvise extends AnAction {
 		return message;
 	}
 
-	private boolean needToReuse(final long timeDelta) {
+	static boolean needToReuse(final long timeDelta) {
 		if (timeDelta <= TIMEOUT_FOR_REPEAT_ANSWER) {
 			return true;
 		} else if (timeDelta <= TIMEOUT_FOR_HALF_CHANCE_TO_REPEAT_ANSWER) {

@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.ResourceBundle;
 import com.intellij.openapi.util.Pair;
 import lekanich.messages.WisdomBundle.Advice;
 import lombok.extern.slf4j.Slf4j;
@@ -43,5 +44,22 @@ public class WisdomBundleTest {
 
 		Assert.assertTrue(duplicatedValues.isEmpty());
 		Assert.assertEquals(WisdomBundle.getAmount(), messages.size());
+	}
+
+	@Test
+	public void checkMessagesFormatCorrectly() {
+		final String[] bundleNames = {
+				"messages.PlatoBundle", "messages.SocratesBundle", "messages.GandhiBundle", "messages.WisdomBundle"
+		};
+		for (String name : bundleNames) {
+			final ResourceBundle bundle = ResourceBundle.getBundle(name);
+			for (String key : bundle.keySet()) {
+				final String raw = bundle.getString(key);
+				final String where = name + ":" + key;
+				Assert.assertFalse("Backtick in " + where, raw.contains("`"));
+				// only a doubled quote may change: a stray ' or { would alter the text
+				Assert.assertEquals("Bad format in " + where, raw.replace("''", "'"), WisdomBundle.message(bundle, key));
+			}
+		}
 	}
 }

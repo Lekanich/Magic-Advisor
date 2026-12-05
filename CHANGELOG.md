@@ -7,6 +7,9 @@
 - Added Error Report Submitter
 - Update dependencies
 
+### Added
+- Ukrainian language for the menu, titles and Magic Ball answers.
+
 ### Fixed
 - Quotes now show the apostrophe. Before, some quotes showed a backtick or no mark.
 

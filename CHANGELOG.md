@@ -8,7 +8,7 @@
 - Update dependencies
 
 ### Added
-- Ukrainian language for the menu, titles and Magic Ball answers.
+- Ukrainian language for the menu, titles, Magic Ball answers and all quotes.
 
 ### Fixed
 - Quotes now show the apostrophe. Before, some quotes showed a backtick or no mark.

@@ -46,6 +46,7 @@ public final class MagicBallAdvise extends AnAction {
 		if (last != null) {
 			final boolean reuse = needToReuse(now - last.getFirst());
 			if (reuse) {
+				// to forbid to force refresh
 				LAST_VALUE.set(Pair.create(now, last.getSecond()));
 				return last.getSecond();
 			}

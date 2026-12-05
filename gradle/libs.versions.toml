@@ -1,6 +1,5 @@
 [versions]
 #libraries
-lombok = "1.18.48"
 junit = "4.13.2"
 
 #plugins
@@ -8,7 +7,6 @@ changelog = "2.5.0"
 intelliJPlatform = "2.20.1"
 
 [libraries]
-lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 
 

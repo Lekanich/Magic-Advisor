@@ -33,7 +33,7 @@ The plugin has no settings, no tool window, and no background service.
 | `src/test/java/lekanich/messages` | `WisdomBundleTest`. |
 | `build.gradle.kts`, `gradle.properties` | Build configuration. |
 
-All source code is Java. The build uses Lombok.
+All source code is Java.
 
 ## 4. Plugin descriptor
 

@@ -9,14 +9,12 @@ import java.util.Optional;
 import java.util.ResourceBundle;
 import com.intellij.openapi.util.Pair;
 import lekanich.messages.WisdomBundle.Advice;
-import lombok.extern.slf4j.Slf4j;
 import org.junit.Assert;
 import org.junit.Test;
 
 /**
  * @author Lekanich
  */
-@Slf4j
 public class WisdomBundleTest {
 	@Test
 	public void checkAdviceKeys() {
@@ -33,16 +31,10 @@ public class WisdomBundleTest {
 			messages.computeIfAbsent(advice.getMessage(), k -> new ArrayList<>()).add(new Pair<>(advice.getTitle(), i));
 		}
 
-		WisdomBundle.printStatistic();
 		final List<Map.Entry<String, List<Pair<String, Integer>>>> duplicatedValues = messages.entrySet().stream()
 				.filter(e -> e.getValue().size() > 1)
 				.toList();
-		duplicatedValues.forEach(e -> {
-			log.error("Duplicated message: {}", e.getKey());
-			e.getValue().forEach(p -> log.error("Title: {}, index: {}", p.getFirst(), p.getSecond()));
-		});
-
-		Assert.assertTrue(duplicatedValues.isEmpty());
+		Assert.assertTrue("Duplicated messages: " + duplicatedValues, duplicatedValues.isEmpty());
 		Assert.assertEquals(WisdomBundle.getAmount(), messages.size());
 	}
 

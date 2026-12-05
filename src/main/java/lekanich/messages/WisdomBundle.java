@@ -4,15 +4,8 @@ import java.text.MessageFormat;
 import java.util.*;
 import java.util.stream.IntStream;
 import com.intellij.util.text.OrdinalFormat;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
 
-@Slf4j
-@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class WisdomBundle {
 
 	private static final Map<Author, ResourceBundle> BUNDLES = new EnumMap<>(Author.class);
@@ -20,7 +13,9 @@ public class WisdomBundle {
 	private static final int[] ADVICE_CAPACITY = new int[Author.values().length];
 	private static final int ADVICE_AMOUNT;
 
-	@RequiredArgsConstructor
+	private WisdomBundle() {
+	}
+
 	public enum Author {
 		PLATO("messages.PlatoBundle", "wisdom.author.plato"),
 		SOCRATES("messages.SocratesBundle", "wisdom.author.socrates"),
@@ -29,13 +24,29 @@ public class WisdomBundle {
 
 		private final String bundleName;
 		private final String key;
+
+		Author(final String bundleName, final String key) {
+			this.bundleName = bundleName;
+			this.key = key;
+		}
 	}
 
-	@Getter
-	@RequiredArgsConstructor
 	public static final class Advice {
 		private final String message;
 		private final String title;
+
+		public Advice(final String message, final String title) {
+			this.message = message;
+			this.title = title;
+		}
+
+		public String getMessage() {
+			return message;
+		}
+
+		public String getTitle() {
+			return title;
+		}
 
 		@Override
 		public String toString() {
@@ -61,16 +72,6 @@ public class WisdomBundle {
 
 	public static int getAmount() {
 		return ADVICE_AMOUNT;
-	}
-
-	public static void printStatistic() {
-		log.info("Advice amount: {}", ADVICE_AMOUNT);
-		int prevEnd = 0;
-		for (Author author : Author.values()) {
-			log.info("{}: {}, {}-{}", author.bundleName, ADVICE_CAPACITY[author.ordinal()],
-					prevEnd, prevEnd + ADVICE_CAPACITY[author.ordinal()]);
-			prevEnd += ADVICE_CAPACITY[author.ordinal()];
-		}
 	}
 
 	public static Optional<Advice> getAdvice(final int number) {

@@ -7,6 +7,9 @@
 - Added Error Report Submitter
 - Update dependencies
 
+### Fixed
+- Quotes now show the apostrophe. Before, some quotes showed a backtick or no mark.
+
 ## 2023.4.1
 
 - Update dependencies

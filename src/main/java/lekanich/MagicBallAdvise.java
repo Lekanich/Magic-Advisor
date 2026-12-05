@@ -1,8 +1,10 @@
 package lekanich;
 
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import com.intellij.notification.Notification;
+import com.intellij.notification.NotificationGroupManager;
 import com.intellij.notification.NotificationType;
 import com.intellij.notification.Notifications;
 import com.intellij.openapi.actionSystem.AnAction;
@@ -32,7 +34,7 @@ public final class MagicBallAdvise extends AnAction {
 	public void actionPerformed(@NotNull final AnActionEvent e) {
 		final String message = selectMessage();
 
-		final Notification notification = NotificationCenter.getNotificationGroup()
+		final Notification notification = NotificationGroupManager.getInstance().getNotificationGroup("Magic Advisor")
 				.createNotification(message, NotificationType.INFORMATION);
 		notification.setTitle(CommonBundle.message("wisdom.main.magic.ball.title"));
 
@@ -53,11 +55,8 @@ public final class MagicBallAdvise extends AnAction {
 		}
 
 		final int size = MagicBallBundle.getMagicBallAdvicesCount();
-		if (size == 0) {
-			return CommonBundle.message("wisdom.dummy.answer");
-		}
 
-		final int randomIndex = Randomizer.nextInt(size);
+		final int randomIndex = ThreadLocalRandom.current().nextInt(size);
 		final String message = MagicBallBundle.getMagicBallAdviceByIndex(randomIndex);
 		LAST_VALUE.set(Pair.create(now, message));
 		return message;
@@ -67,7 +66,7 @@ public final class MagicBallAdvise extends AnAction {
 		if (timeDelta <= TIMEOUT_FOR_REPEAT_ANSWER) {
 			return true;
 		} else if (timeDelta <= TIMEOUT_FOR_HALF_CHANCE_TO_REPEAT_ANSWER) {
-			return Math.random() <= 0.5;
+			return ThreadLocalRandom.current().nextBoolean();
 		}
 		return false;
 	}

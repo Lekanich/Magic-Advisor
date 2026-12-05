@@ -1,6 +1,8 @@
 package lekanich;
 
+import java.util.concurrent.ThreadLocalRandom;
 import com.intellij.notification.Notification;
+import com.intellij.notification.NotificationGroupManager;
 import com.intellij.notification.NotificationType;
 import com.intellij.notification.Notifications;
 import com.intellij.openapi.actionSystem.AnAction;
@@ -15,7 +17,7 @@ public final class GetAdvise extends AnAction {
 	@Override
 	public void actionPerformed(@NotNull final AnActionEvent e) {
 		final Advice advice = selectMessage();
-		final Notification notification = NotificationCenter.getNotificationGroup()
+		final Notification notification = NotificationGroupManager.getInstance().getNotificationGroup("Magic Advisor")
 				.createNotification(advice.getMessage(), NotificationType.INFORMATION);
 		notification.setTitle(advice.getTitle());
 
@@ -23,7 +25,7 @@ public final class GetAdvise extends AnAction {
 	}
 
 	private Advice selectMessage() {
-		return WisdomBundle.getAdvice(Randomizer.nextInt(WisdomBundle.getAmount()))
+		return WisdomBundle.getAdvice(ThreadLocalRandom.current().nextInt(WisdomBundle.getAmount()))
 				.orElseGet(() -> new Advice(
 						CommonBundle.message("wisdom.dummy.answer"),
 						CommonBundle.message("wisdom.main.advisor.title")

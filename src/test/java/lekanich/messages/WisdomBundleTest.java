@@ -62,4 +62,12 @@ public class WisdomBundleTest {
 			}
 		}
 	}
+
+	@Test
+	public void checkMagicBallMessages() {
+		Assert.assertEquals(20, MagicBallBundle.getMagicBallAdvicesCount());
+		for (int i = 0; i < MagicBallBundle.getMagicBallAdvicesCount(); i++) {
+			Assert.assertNotNull(MagicBallBundle.getMagicBallAdviceByIndex(i));
+		}
+	}
 }

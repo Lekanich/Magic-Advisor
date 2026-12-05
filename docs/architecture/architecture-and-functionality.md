@@ -29,7 +29,6 @@ The plugin has no settings, no tool window, and no background service.
 | `src/main/resources/META-INF/plugin.xml` | Plugin descriptor. |
 | `src/main/resources/messages` | Bundle files with the texts. |
 | `src/main/resources/icons` | SVG icons for light and dark themes. |
-| `src/main/resources/deprecated` | Russian bundles. The plugin does not load them. |
 | `src/test/java/lekanich/messages` | `WisdomBundleTest`. |
 | `build.gradle.kts`, `gradle.properties` | Build configuration. |
 
@@ -55,15 +54,10 @@ The file `plugin.xml` declares these items:
 - `MagicBallAdvise` extends `AnAction`. It selects an answer and shows it. The title is "Magic Ball 8".
 - Both actions return `true` from `isDumbAware()`. They work while the IDE builds indexes.
 
-### Helper classes
-
-- `NotificationCenter` returns the registered notification group `Magic Advisor`.
-- `Randomizer` wraps one `java.util.Random` object. It has the method `nextInt(bound)`.
-
 ### Bundle classes
 
 - `CommonBundle` holds titles, author names, and the fallback text `wisdom.dummy.answer`.
-- `MagicBallBundle` holds 20 answers. It has a fixed list of 20 keys.
+- `MagicBallBundle` holds 20 answers. Its keys are numbered `wisdom.magic.ball.1` to `wisdom.magic.ball.20`.
 - `WisdomBundle` collects the quotes of all authors. See section 7.
 
 ### Icons
@@ -74,7 +68,7 @@ The file `plugin.xml` declares these items:
 
 1. The user chooses an action in the **Tools** menu.
 2. The IDE calls `actionPerformed` on the EDT.
-3. The action selects a random index with `Randomizer`.
+3. The action selects a random index with `ThreadLocalRandom`.
 4. The action reads the text from a bundle.
 5. The action creates a `Notification` of type `INFORMATION` in the group `Magic Advisor`.
 6. The action sets the title.
@@ -151,4 +145,3 @@ No test covers the actions, the repeat rule, or `plugin.xml`.
 - `WisdomBundle` builds the index from `keySet()`. The order is not stable between runs.
 - `CHANGELOG.md` is behind `pluginVersion` in `gradle.properties`.
 - The names are not consistent. The code uses "Advise" and "Advice". The user interface uses "Wisdom".
-- The Russian bundles in `deprecated/` have no effect.

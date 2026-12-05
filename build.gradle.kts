@@ -1,4 +1,3 @@
-import io.gitlab.arturbosch.detekt.Detekt
 import org.jetbrains.changelog.Changelog
 import org.jetbrains.changelog.markdownToHTML
 import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
@@ -30,10 +29,8 @@ val isNotCI: Boolean
 plugins {
     // Java support
     id("java")
-    alias(libs.plugins.kotlin)
     alias(libs.plugins.intelliJPlatform)
     alias(libs.plugins.changelog)
-    alias(libs.plugins.detekt)
     checkstyle
 }
 
@@ -44,11 +41,6 @@ val jdkVersion = 21
 println("ArtifactVersion is : ${properties("pluginVersion").get()}")
 println("Java version is : ${System.getProperty("java.version")}")
 println("Java runtime version is : ${System.getProperty("java.runtime.version")}")
-
-// Set the JVM language level used to build the project.
-kotlin {
-    jvmToolchain(jdkVersion)
-}
 
 java {
     toolchain {
@@ -71,7 +63,6 @@ dependencies {
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)
 
-    detektPlugins(libs.detektFormatting)
     testImplementation(libs.lombok)
     testAnnotationProcessor(libs.lombok)
     testImplementation(libs.junit)
@@ -180,33 +171,11 @@ changelog {
     groups = listOf("Added", "Changed", "Deprecated", "Removed", "Fixed", "Security")
 }
 
-// Configure detekt plugin.
-// Read more: https://detekt.github.io/detekt/kotlindsl.html
-detekt {
-    config.setFrom("./detekt-config.yml")
-    buildUponDefaultConfig = true
-}
-
 checkstyle {
     toolVersion = "10.3.3"
 }
 
 tasks {
-    withType<Detekt> {
-        jvmTarget = "$jdkVersion"
-        reports {
-            // Enable/Disable XML report (default: true)
-            xml.required = false
-            xml.outputLocation = file("build/reports/detekt.xml")
-            // Enable/Disable HTML report (default: true)
-            html.required = true
-            html.outputLocation = file("build/reports/detekt.html")
-            // Enable/Disable TXT report (default: true)
-            txt.required = false
-            txt.outputLocation = file("build/reports/detekt.txt")
-        }
-    }
-
     withType<Checkstyle>().configureEach {
         configFile = file("config/checkstyle/checkstyle.xml")
     }
